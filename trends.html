@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренды | Orange Dungeon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    <style>
+        :root { --accent: #ff9900; --bg: #0f0f0f; --card: #1b1b1b; }
+        body { background: var(--bg); color: white; font-family: Arial, sans-serif; margin: 0; display: flex; flex-direction: column; }
+        
+        /* Шапка */
+        .header { width: 100%; height: 60px; background: #202020; border-bottom: 3px solid var(--accent); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-sizing: border-box; position: fixed; top: 0; z-index: 1000; }
+        .logo { font-size: 22px; font-weight: bold; color: #fff; text-decoration: none; }
+        .logo span { background: var(--accent); color: #000; padding: 2px 6px; border-radius: 4px; margin-left: 5px; }
+        .search-bar { display: flex; width: 40%; }
+        .search-bar input { width: 100%; padding: 8px; border-radius: 20px 0 0 20px; border: 1px solid #333; background: #121212; color: white; }
+        .search-bar button { padding: 8px 15px; border-radius: 0 20px 20px 0; border: none; background: #333; color: white; cursor: pointer; }
+
+        /* Сайдбар */
+        .sidebar { width: 240px; background: var(--bg); position: fixed; left: 0; top: 60px; height: 100vh; padding: 10px; border-right: 1px solid #333; }
+        .sidebar a { display: flex; align-items: center; padding: 12px; color: white; text-decoration: none; border-radius: 10px; margin-bottom: 5px; }
+        .sidebar a:hover { background: #272727; color: var(--accent); }
+        .sidebar a.active { background: #272727; color: var(--accent); font-weight: bold; }
+        .sidebar i { margin-right: 20px; width: 20px; }
+
+        /* Контент */
+        .content { margin-left: 240px; margin-top: 80px; padding: 20px; width: calc(100% - 240px); }
+        h1 { border-left: 5px solid var(--accent); padding-left: 15px; margin-bottom: 30px; }
+
+        .video-grid { display: flex; flex-wrap: wrap; gap: 20px; }
+        .card { width: 320px; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid #333; transition: 0.3s; cursor: pointer; position: relative; }
+        .card:hover { transform: scale(1.03); border-color: var(--accent); }
+        .card img { width: 100%; height: 180px; object-fit: cover; }
+        
+        /* Значок тренда */
+        .trend-badge { position: absolute; top: 10px; left: 10px; background: var(--accent); color: #000; padding: 2px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; }
+
+        .card-info { padding: 12px; }
+        .card-info h3 { margin: 0 0 5px 0; font-size: 16px; }
+        .card-info p { margin: 0; font-size: 14px; color: #aaa; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="gym.html" class="logo">DUNGEON<span>HUB</span></a>
+        <div class="search-bar">
+            <input type="text" placeholder="Поиск горячих трендов...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+        <div style="display:flex; align-items:center;">
+            <i class="fas fa-fire" style="margin-right:20px; color: var(--accent);"></i>
+            <div style="background:var(--accent); color:#000; width:35px; height:35px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold;">M</div>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <a href="gym.html"><i class="fas fa-home"></i> Главная</a>
+        <a href="trends.html" class="active"><i class="fas fa-fire"></i> Тренды ♂️</a>
+        <a href="subs.html"><i class="fas fa-clapperboard"></i> Подписки</a>
+        <hr style="border: 0.5px solid #333; margin: 10px 0;">
+        <a href="history.html"><i class="fas fa-history"></i> История</a>
+    </aside>
+
+    <main class="content">
+        <h1>В Тренде (Самое Горячее) ♂️</h1>
+        
+        <div class="video-grid">
+            <!-- Видео 1 -->
+            <div class="card">
+                <div class="trend-badge">#1 в Gym</div>
+                <img src="https://encrypted-tbn0.gstatic.com" alt="Danger">
+                <div class="card-info">
+                    <h3>Danger GM: Секреты глубоких массивов в C++</h3>
+                    <p>Danger GM • 1.2M просмотров</p>
+                </div>
+            </div>
+
+            <!-- Видео 2 -->
+            <div class="card">
+                <div class="trend-badge">#2</div>
+                <img src="https://i.ytimg.com" alt="Billy">
+                <div class="card-info">
+                    <h3>Billy Herrington: Мой путь в IT (300 Bucks Story)</h3>
+                    <p>Aniki Legend • 800k просмотров</p>
+                </div>
+            </div>
+
+            <!-- Видео 3 -->
+            <div class="card">
+                <div class="trend-badge">#3</div>
+                <img src="https://encrypted-tbn0.gstatic.com" alt="Van">
+                <div class="card-info">
+                    <h3>Van Darkholme: Как правильно вставлять указатели</h3>
+                    <p>Deep Dark Dev • 500k просмотров</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
